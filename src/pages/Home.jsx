@@ -37,7 +37,7 @@ const Home = ({ initialQuery }) => {
     const trigger = () => requestGPS();
     window.addEventListener('request-gps', trigger);
     return () => window.removeEventListener('request-gps', trigger);
-  }, []);
+  }, [requestGPS]);
 
   const saveToHistory = (cityName) => {
     if (!cityName || cityName === "Your location") return;
