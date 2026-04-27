@@ -11,6 +11,14 @@ const Navbar = ({ onMyLocationClick }) => {
     setMenuOpen(false);
   };
 
+  const handleAnchorClick = (e, targetId) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      setMenuOpen(false);
+    }
+  };
+
   const isActive = (path) => pathname === path ? 'text-blue-600 font-bold border-b-2 border-blue-600' : 'text-slate-600 hover:text-blue-600 font-medium transition-colors';
 
   return (
@@ -24,9 +32,9 @@ const Navbar = ({ onMyLocationClick }) => {
 
           <div className="hidden md:flex space-x-8 items-center h-full">
             <Link to="/" className={`h-full flex items-center px-1 ${isActive('/')}`}>Home</Link>
-            <Link to="/" className={`h-full flex items-center px-1 text-slate-600 hover:text-blue-600 font-medium transition-colors`}>Forecast</Link>
+            <Link to="/#forecast" onClick={(e) => handleAnchorClick(e, 'forecast')} className={`h-full flex items-center px-1 text-slate-600 hover:text-blue-600 font-medium transition-colors`}>Forecast</Link>
             <Link to="/saved" className={`h-full flex items-center px-1 ${isActive('/saved')}`}>Saved places</Link>
-            <Link to="/" className={`h-full flex items-center px-1 text-slate-600 hover:text-blue-600 font-medium transition-colors`}>Learn weather</Link>
+            <Link to="/#learn-weather" onClick={(e) => handleAnchorClick(e, 'learn-weather')} className={`h-full flex items-center px-1 text-slate-600 hover:text-blue-600 font-medium transition-colors`}>Learn weather</Link>
           </div>
 
           <div className="hidden md:flex items-center">
@@ -53,9 +61,9 @@ const Navbar = ({ onMyLocationClick }) => {
         <div className="md:hidden bg-white border-t border-slate-100 shadow-xl absolute w-full left-0 z-50 animate-fade-in">
           <div className="px-4 pt-2 pb-6 space-y-2">
             <Link to="/" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors">Home</Link>
-            <Link to="/" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors">Forecast</Link>
+            <Link to="/#forecast" onClick={(e) => handleAnchorClick(e, 'forecast')} className="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors">Forecast</Link>
             <Link to="/saved" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors">Saved places</Link>
-            <Link to="/" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors">Learn weather</Link>
+            <Link to="/#learn-weather" onClick={(e) => handleAnchorClick(e, 'learn-weather')} className="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-colors">Learn weather</Link>
             {pathname === '/' && (
               <button 
                 onClick={handleLocation}

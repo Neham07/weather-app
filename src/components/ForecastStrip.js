@@ -8,9 +8,9 @@ const ForecastStrip = ({ weather }) => {
   const days = daily.time.slice(0, 5);
 
   return (
-    <div className="w-full lg:w-[65%] mt-12 overflow-hidden animate-fade-in">
+    <div id="forecast" className="w-full lg:w-[65%] mt-12 overflow-hidden animate-fade-in min-w-0">
       <h3 className="text-xl font-bold text-slate-800 mb-4 px-2">5-Day Forecast</h3>
-      <div className="flex overflow-x-auto gap-4 pb-4 px-2 snap-x" style={{scrollbarWidth: 'none'}}>
+      <div className="flex overflow-x-auto gap-4 pb-4 px-2 snap-x">
         {days.map((time, i) => {
           const date = new Date(time);
           const isToday = new Date().toDateString() === date.toDateString();

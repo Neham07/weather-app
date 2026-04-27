@@ -14,7 +14,7 @@ const LearnTerms = () => {
   };
 
   return (
-    <div className="w-full lg:w-[50%] lg:ml-auto mt-6 lg:mt-12 animate-fade-in">
+    <div id="learn-weather" className="w-full lg:w-[50%] lg:ml-auto mt-6 lg:mt-12 animate-fade-in">
       <h3 className="text-xl font-bold text-slate-800 mb-4 px-2 flex items-center gap-2">
         <BookOpen className="h-6 w-6 text-blue-500" />
         Learn Weather Terms
@@ -23,7 +23,7 @@ const LearnTerms = () => {
         {Object.keys(terms).map(term => (
           <button 
             key={term} 
-            onClick={() => setActiveTerm(term)}
+            onClick={() => setActiveTerm(activeTerm === term ? null : term)}
             className={`cursor-pointer px-4 py-2 rounded-full font-bold text-sm transition-colors border ${activeTerm === term ? 'bg-blue-500 text-white border-blue-500 shadow-md' : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'}`}
           >
             {term}
